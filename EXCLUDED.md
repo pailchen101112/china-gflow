@@ -47,7 +47,7 @@
 
 ## 4. 媒体文件
 
-原因：体积大（原工程共 6.9 GB，其中 `out/` 4.2 GB），而且多数是模型生成的，可以用本包的提示词重新生成。重新生成的结果不会和原片一样。仓库里取自成片的画面只有 `docs/contact-sheet.jpg`（36 镜各取中间一帧）；成片本身在 [Releases](https://github.com/zahT3/china/releases/latest)。
+原因：体积大（原工程共 6.9 GB，其中 `out/` 4.2 GB），而且多数是模型生成的，可以用本包的提示词重新生成。重新生成的结果不会和原片一样。仓库里取自成片的画面只有 `docs/contact-sheet.jpg`（36 镜各取中间一帧）；成片本身在 [Releases](https://github.com/zahT3/china/releases/latest)；README 顶部播放的是它的 720p 压缩版，存成 GitHub 附件，也不在仓库里。
 
 | 没收的 | 大小 | 要自己做什么 |
 |---|---:|---|
@@ -157,4 +157,5 @@
 - 新增 `工作流.md`、`通用工作流.md` 和它的英文版 `general-workflow.md`，以及 `docs/` 下的三张讲解图（2026-12-04）。
 - 新增 `AGENTS.md`（2026-12-04）。原工程有几步没存成脚本（三张手工调整的底图、视频首帧的取景），还有第 6 镜要读的 `dl/qianli_hi/locate.json`，都写进了这份说明。
 - 2026-12-04 发布后：README 分成中文 `README.md` 和英文 `README.en.md`，原来 README 里的收录清单和这份改动清单移到这里；加了成片缩略图 `docs/contact-sheet.jpg`（36 镜各取中间一帧，取自 V9.14）。
+- 2026-12-04 晚：README 顶部加了成片的播放器，放的是 720p 压缩版（9.4 MB，音轨和发布版相同），文件存成 GitHub 附件，不在仓库里。
 - 其余文件和原工程逐字节相同。
