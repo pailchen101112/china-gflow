@@ -44,7 +44,7 @@ Open this repository in Claude Code or Codex and say "follow AGENTS.md". The age
 | `general-workflow.md`, `通用工作流.md` | Ten steps for making a short film with a coding agent, in English and Chinese |
 | `工作流.md` | How this film was actually made |
 | `教程.md` | The methods, and where every number comes from |
-| `EXCLUDED.md` | What is not included and why, and what changed from the original project |
+| `EXCLUDED.md` | What is not included, and what a rebuild is missing |
 | `docs/` | Workflow diagrams with their sources, and the contact sheet |
 | `china-v4/lettering.py` | Title lettering, written by Codex for V4 |
 | `china-v5-claude/` | Code and prompts from the original project, same folder layout |

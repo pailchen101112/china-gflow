@@ -1,6 +1,6 @@
 # China V6（Claude）
 
-> 收录说明（2026-12-04）：这是原工程的工作记录，按原样收录，删了作者本机的路径，把作者自用的工具和机器换成了通用说法。文中提到的 `out/`、`plates*/`、`gen/video/`、`audio/*.wav` 等媒体文件都没有收录，见 [../EXCLUDED.md](../EXCLUDED.md)。文中的"你"指作者 zahT3。
+> 收录说明：这是原工程的工作记录。文中提到的 `out/`、`plates*/`、`gen/video/`、`audio/*.wav` 等媒体文件都没有收录，见 [../EXCLUDED.md](../EXCLUDED.md)。文中的"你"指作者 zahT3。
 
 V6 重做了整片画面 0–19.875 秒（第 0–477 帧），片名镜头（第 477–576 帧）换成新的梯田和真人行走的镜头，配乐在第四版的同一批音轨上重新混音。字幕文字和出字帧号仍按第四版（279、328、378、477）。
 
@@ -23,7 +23,7 @@ V6 重做了整片画面 0–19.875 秒（第 0–477 帧），片名镜头（�
 - `out/China-V910-claude.mp4`：**V9.10** = V9.9 加两镜、重做 FAST，共 36 镜。6.96 秒转轮字盘（木活字）、7.96 秒罗盘，各占一拍，时间分别从千里江山图和黄山让出（两镜各剩一拍）。11.62 秒 FAST 改成真实结构：六塔六索吊着馈源舱（先用 Seedream 改首帧 `gen/stills910/fastfix_a.png`，再用 Seedance 2.0 mini 生成，片段有丢帧抖动，经 `gen/retime.py v910_fast 40 24 2` 重排）。`out/China-V99-vs-V910-compare.mp4` 上 V9.9、下 V9.10。出片：`python3 v98.py --cut cut_v910 --name v910` 后 `./export8.sh v910 v99`。
 - `out/China-V99-claude.mp4`：**V9.9** = V9.8 重做 5.42 秒的靛蓝：重新生成一段染迹真的在走的片段（Seedance 2.0 mini，`gen/video/v99_indigo.mp4`），取前 18 帧按 0.75 倍速用，画面下移 1%，让染迹的前沿在镜头中段越过那条线（`gen/indigo99.py`）。`out/China-V98-vs-V99-compare.mp4` 上 V9.8、下 V9.9。出片：`python3 v98.py --cut cut_v99 --name v99` 后 `./export8.sh v99 v98`。
 - `out/China-V98-claude.mp4`：**V9.8** = V9.7 按 11 月 30 日的审片改七处（见 `差距分析.md` 的“V9.8 实施结果”）：2.29 秒的窗花、11.08 秒的围棋、11.62 秒的天眼换成真视频（枝影在窗纸上摇、落子后抬手、雾在峰林间流）；6.46 秒的千里江山图换成 153,767 像素宽的高清扫描并拉近；18.33 秒的竹林石桥换成毛竹断面；删掉 19.67 秒的梯田线稿，天宫的地球直接切梯田；字沿每一镜自己的弧线排。`out/China-V97-vs-V98-compare.mp4` 上 V9.7、下 V9.8（对照只对上一版，看得出这一轮改了什么）。出片：`python3 v98.py --name v98` 后 `./export8.sh v98 v97`。仍是 `score-v6` 配乐。
-- **旧版本的成片已移出本机**（2026-11-30 清理磁盘）：V6–V9.6 的无声母版和整个工程快照在作者的归档机上（不公开），用母版加 `audio/score-v6.wav` 可以原样合成旧成片。本机只留 V8.3、V9.7、V9.8。
+- **旧版本的成片已移出工程**（2026-11-30 清理磁盘），只留 V8.3、V9.7、V9.8。
 - `out/China-V97-claude.mp4`：**V9.7** = V9.6 把 6.46 秒的千里江山图从“推镜放大”改成在绢上渲染：剪点那一刻山顶的石青已经湿在绢上，接住前一镜靛蓝的弧；颜色再像湿颜料一样往外洇，墨点的树先出、颜色后到、由淡转深（`gen/qianli_wash.py`，只用原画自己的像素和画上的空白绢，不花钱）。`out/China-V83-vs-V97-compare.mp4` 上 V8.3、下 V9.7。出片：`python3 v9.py --name v97` 后 `./export6.sh v97`。
 - `out/China-V96-claude.mp4`：**V9.6** = V9.5 改两处：5.42 秒的靛蓝换成一滴靛蓝在湿棉布里沿经纬线平着化开（V9.5 那版纤维竖在布上，不合常理）；6.46 秒的千里江山图去掉卷轴展开，青山的弧从第一帧起就落在线上，只留 4% 的慢推。`out/China-V83-vs-V96-compare.mp4` 上 V8.3、下 V9.6。出片：`python3 v9.py --name v96` 后 `./export6.sh v96`。
 - `out/China-V95-claude.mp4`：**V9.5** = 按 11 月 30 日的意见：全片调浓（每镜按色度加“自然饱和度”，浓色压深一点；泥坯、拓片、线稿、墨这几镜保持黑白，留出浓淡交替）；5.42 秒换成靛蓝顺着棉纤维往上爬的特写，8.50 秒换成暗底里自己发光的深绿玉缘，11.08 秒的围棋换成撑满全幅的黑子、后面有棋盘和一白两黑。`out/China-V83-vs-V95-compare.mp4` 上 V8.3、下 V9.5。出片：`python3 v9.py --name v95` 后 `./export6.sh v95`。仍是 `score-v6` 配乐。
@@ -33,7 +33,7 @@ V6 重做了整片画面 0–19.875 秒（第 0–477 帧），片名镜头（�
 - `out/China-V91-claude.mp4`：**V9.1** = V9 把 16.25 秒的伞换成照片质感：Blender 模型的一帧做结构参考，Seedream 重画成真照片（`plates9/umb_b.png`），伞不转。`out/China-V83-vs-V91-compare.mp4` 上 V8.3、下 V9.1。出片：`python3 v9.py --name v91` 后 `./export6.sh v91`。
 - `out/China-V9-claude.mp4`：**V9** = V8.3 按 11 月 28 日观众意见改了六处：6.46 秒换成千里江山图原画（Wikimedia Commons 的公版扫描）；7.46 秒换成云海里的一列黄山峰林；8.50 秒换成更大的玉璧，玉缘平缓，接得上画马的线；16.25 秒的油纸伞改用 Blender 按真伞结构建模；17.67–19.4 秒快闪中偏艳的几镜往全片色彩收；片尾换成新梯田，农人在右半边继续往右走。`out/China-V83-vs-V9-compare.mp4` 上 V8.3、下 V9。审核和结果见 `差距分析.md` 末两节。
 - `out/China-V81-claude.mp4`：**V8.1** = V8 把 16.25 秒的油纸伞换成真的绕伞柄旋转（Seedance 2.0 mini 生成，`gen/retime.py` 去掉了每 4 帧一次的跳帧）。`out/China-V4-vs-V81-compare.mp4` 与 V4 对照。
-- `out/China-V8-claude.mp4`：**V8**，35 镜全部取自你在挑选页打了“喜欢”的镜头（换了哪 8 处见 `口味.md`，未收录）。`out/China-V4-vs-V8-compare.mp4` 与 V4 上下对照。
+- `out/China-V8-claude.mp4`：**V8**，35 镜全部取自你在挑选页打了“喜欢”的镜头。`out/China-V4-vs-V8-compare.mp4` 与 V4 上下对照。
 - `out/China-V71-claude.mp4`：V7.1 = V7 把 9.0 秒的木刻换成会奔跑的驿使画马（Seedance 2.0 mini 生成）。
 - `out/China-4way-V71.mp4`：Opus、Fable、V6.1、V7.1 上下四行，带动静条。
 - `out/China-4way-V7.mp4`：Opus、Fable、V6.1、V7 上下四行，带动静条。
@@ -51,7 +51,7 @@ V6 重做了整片画面 0–19.875 秒（第 0–477 帧），片名镜头（�
 - **渲染器内存。** 旧渲染器把解码过的片段和底图全部留在内存里，一遍下来几个 GB，把这台 17 GB 内存的机器推进交换区，磁盘从 4 GB 掉到 0.4 GB。`v98.drop_caches` 在每个剪点清缓存，峰值约 1.2 GB。
 - 三段新视频：首帧由 `python3 gen/first98.py` 按片中取景生成（`gen/first/v98_*.png`），提示词在 `gen/videos98.json`，成片在 `gen/video/v98_*.mp4`（Seedance 2.0 mini，720p，三段都没有跳帧）。围棋片段第 40–50 帧新子会叠在旧子上，所以取第 75 帧起。
 - 毛竹断面：`plates9/bam_a.png`（Seedream 5.0 pro，2048×1152，提示词在 `gen/stills98.json`，四张候选 `bam_a–d`）。
-- 千里江山图：Commons 的 `王希孟千里江山图卷.png`（153,767×6,110，1.99 GB，公版，SHA-1 与 Commons 公布的一致）。下载和裁切在另一台机器上做，原文件留在作者的归档机上；本机只有裁出的一段 `dl/qianli_hi/hill_19230_32700.png`（扫描第 19,230–32,700 列）。`python3 -I gen/qianli_wash2.py` 生成 `gen/qianli_wash2/`。
+- 千里江山图：Commons 的 `王希孟千里江山图卷.png`（153,767×6,110，1.99 GB，公版，SHA-1 与 Commons 公布的一致）。工程里只有裁出的一段 `dl/qianli_hi/hill_19230_32700.png`（扫描第 19,230–32,700 列）。`python3 -I gen/qianli_wash2.py` 生成 `gen/qianli_wash2/`。
 
 ## V9 工程
 

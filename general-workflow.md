@@ -97,4 +97,4 @@ These can go straight into the instructions you give an agent in your own projec
 
 ## Sources
 
-The examples and numbers come from this repository's [working notes](china-v5-claude/README.md) and [tutorial](教程.md), both in Chinese, and from two round-by-round records the author has not published. The diagram's source is [docs/workflow-general-en.html](docs/workflow-general-en.html), rendered with `docs/render.sh workflow-general-en`.
+The examples and numbers come from this repository's [working notes](china-v5-claude/README.md) and [tutorial](教程.md), both in Chinese, and from two round-by-round records that are not in this repository. The diagram's source is [docs/workflow-general-en.html](docs/workflow-general-en.html), rendered with `docs/render.sh workflow-general-en`.

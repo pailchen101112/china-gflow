@@ -42,7 +42,7 @@ https://github.com/user-attachments/assets/fd29a0ce-001c-4222-89ee-8253418c479a
 | `通用工作流.md`、`general-workflow.md` | 用 coding agent 做短片的十步，中文和英文 |
 | `工作流.md` | 这支片子实际的流程 |
 | `教程.md` | 做法，以及每个数字的出处 |
-| `EXCLUDED.md` | 没收录什么、为什么，和原工程比改了什么 |
+| `EXCLUDED.md` | 没收录什么，复刻时缺什么 |
 | `docs/` | 讲解图和它们的源文件，成片缩略图 |
 | `china-v4/lettering.py` | 字幕字形，Codex 为 V4 写的 |
 | `china-v5-claude/` | 原工程的代码和提示词，目录结构不变 |
