@@ -47,7 +47,7 @@
 
 ## 4. 媒体文件
 
-原因：体积大（原工程共 6.9 GB，其中 `out/` 4.2 GB），而且多数是模型生成的，可以用本包的提示词重新生成。重新生成的结果不会和原片一样。
+原因：体积大（原工程共 6.9 GB，其中 `out/` 4.2 GB），而且多数是模型生成的，可以用本包的提示词重新生成。重新生成的结果不会和原片一样。仓库里取自成片的画面只有 `docs/contact-sheet.jpg`（36 镜各取中间一帧）；成片本身在 [Releases](https://github.com/zahT3/china/releases/latest)。
 
 | 没收的 | 大小 | 要自己做什么 |
 |---|---:|---|
@@ -114,3 +114,47 @@
 - 文档里的相对链接都指向存在的文件。
 - `.gitignore`：在原工程 2,114 个文件的空文件镜像上测试，本包的文件没有一个被忽略，生成的媒体和记录有 1,961 个被忽略；剩下没被忽略的，都是第 7 条里没收录的脚本和文档。加了 `AGENTS.md` 后重测：本包 148 个文件（不算 `.gitignore` 本身）都不被忽略；复刻时生成的底图、片段、`timeline-*.json`、`ledger.jsonl` 和 `dl/` 会被忽略，新写的剪辑表 `cut_r1.py` 不会。移出作者保留的部分、加了 `LICENSE` 和 `工作流.md` 后再测（2026-12-04）：本包 120 个文件都不被忽略。加了 `通用工作流.md` 和 `docs/` 下的讲解图后再测（2026-12-04）：本包 125 个文件都不被忽略，`docs/` 下的两张 PNG 也能提交。
 - `AGENTS.md` 的逐镜清单：在原工程的临时副本上按 V9.15 剪辑表每镜渲染一帧，记下渲染器打开的文件，共 35 处素材：9 段视频、7 个逐帧目录、19 张底图。清单和它一致。
+
+## 附：收录了什么，和原工程比改了什么
+
+### 收录了什么
+
+下面两张表里的路径都在 `china-v5-claude/` 下，另外写明的除外。
+
+| 类别 | 文件 |
+|---|---|
+| 剪辑表，按版本另存 | `cut.py`、`cut_v5b.py` … `cut_v915.py`，共 14 个 |
+| 渲染器 | `v5b.py`、`v6.py`、`v7.py`、`v8.py`、`v9.py`、`v98.py`；锁弧 `lock.py` |
+| 字幕字形（Codex 写） | 仓库根目录下的 `china-v4/lettering.py` |
+| 生成和修片 | `gen/*.py` 13 个；任务和提示词 `gen/*.json` 10 个 |
+| 测量 | `analysis/*.py` 11 个 |
+| 配乐 | `audio/score_v11.py`；`audio/v11/*.py` 7 个；提示词 `audio/v11/prompt_*.txt` 23 个 |
+| Blender | `blender/dish.py`、`qinghua.py`、`umbrella.py` |
+| 工作记录 | `README.md` |
+| 讲解图 | 仓库根目录下的 `docs/workflow-china.png`、`docs/workflow-general.png`、英文版 `docs/workflow-general-en.png`；源文件 `docs/*.html`，渲染脚本 `docs/render.sh` |
+
+为了读懂或跑通，另外收进来的文件：
+
+| 文件 | 为什么加 |
+|---|---|
+| `render.py` | V5 第一稿的渲染器，和 `cut.py` 配对 |
+| `lock.json` | `lock.py` 的输出（74 张底图的弧），渲染器取景要读 |
+| `export.sh`、`export6.sh`、`export8.sh` | 把无声片和配乐合成成片，工作记录里的出片命令要用 |
+| `audio/v10/lyria_request.py` | 生成全部 Lyria 素材的脚本 |
+| `audio/v10/evaluate.py` | `audio/v11/takes.py` 要导入它 |
+| `plates/prompts.py`、`plates7/prompts.json`、`plates7/gen.sh` | V5、V7 底图（GPT Image）的提示词和调用脚本 |
+| `plates/prompts.json`、`plates/gen.sh` | V5 底图（GPT Image）的 29 条提示词和调用脚本，前 16 条由 `plates/prompts.py` 生成 |
+| `audio/v10/prompt_*.txt` | V10 那一轮 Lyria 的 6 个提示词 |
+
+### 和原工程相比改了什么
+
+- `china-v5-claude/README.md`：两处作者归档机的路径改成"作者的归档机"；指向未收录的 `口味.md` 的链接改成文字；开头加收录说明。
+- `china-v5-claude/plates/gen.sh`、`plates7/gen.sh`（原本是同一个脚本）：作者本机图片生成脚本的路径改成环境变量 `CODEX_IMG`。
+- 新增仓库文件 `LICENSE`、`requirements.txt`、`CITATION.cff`、`.gitignore`（2026-12-04）。
+- 作者自用的工具和机器换成通用说法（2026-12-04）：`gen/ark.py`、`audio/v10/lyria_request.py`、`gen/qianli_wash2.py` 的注释，工作记录 `china-v5-claude/README.md` 里的工具名和机器名。明细见 [EXCLUDED.md](EXCLUDED.md) 第 6 条。
+- 作者保留、移出本包（2026-12-04）：配乐 AI 听审的脚本和问题，两份工作记录 `差距分析.md`、`音乐分析.md`。`audio/score_v11.py` 一处注释删去了盲比的细节。见 [EXCLUDED.md](EXCLUDED.md) 第 8 条。
+- 新增 `china-v4/lettering.py`：取自 Codex 的 V4 工程，只在开头加了注明作者的三行注释。
+- 新增 `工作流.md`、`通用工作流.md` 和它的英文版 `general-workflow.md`，以及 `docs/` 下的三张讲解图（2026-12-04）。
+- 新增 `AGENTS.md`（2026-12-04）。原工程有几步没存成脚本（三张手工调整的底图、视频首帧的取景），还有第 6 镜要读的 `dl/qianli_hi/locate.json`，都写进了这份说明。
+- 2026-12-04 发布后：README 分成中文 `README.md` 和英文 `README.en.md`，原来 README 里的收录清单和这份改动清单移到这里；加了成片缩略图 `docs/contact-sheet.jpg`（36 镜各取中间一帧，取自 V9.14）。
+- 其余文件和原工程逐字节相同。
