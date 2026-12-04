@@ -1,0 +1,262 @@
+<!doctype html>
+<!--
+  《China》的做片工作流，讲解图的源文件。用 render.sh 渲染成 workflow-china.png（2 倍图）。
+  字体用 macOS 自带的宋体-简、苹方-简和 Times；别的系统会换成后备字体，排版会走样。
+  颜色只表示谁在做：红印是作者拍板，实心青花蓝是 Claude Code，淡青是生成模型，虚线框是 AI 听审，灰框是 Codex。
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>《China》的做片工作流</title>
+<style>
+:root {
+  --paper: #F5F7F8;
+  --cobalt: #22408C;
+  --cobalt-soft: #7F92C4;
+  --wash: #DCE4F2;
+  --ink: #1A2236;
+  --slate: #586176;
+  --seal: #B3322B;
+  --codex: #8B93A2;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--paper); }
+body {
+  position: relative; width: 1200px; overflow: hidden;
+  font-family: "PingFang SC", sans-serif; color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+svg#g { position: absolute; left: 0; top: 0; overflow: visible; }
+.abs { position: absolute; }
+h1 { position: absolute; left: 64px; top: 52px; font: 700 46px/1.15 "Times", "Songti SC", serif; letter-spacing: .02em; text-indent: -.42em; }
+.lede { left: 64px; top: 124px; width: 900px; font-size: 19px; line-height: 1.65; }
+.legend { left: 64px; top: 218px; display: flex; gap: 30px; align-items: center; font-size: 15px; color: var(--slate); }
+.key { display: flex; align-items: center; gap: 9px; }
+.sw { width: 28px; height: 20px; border-radius: 3px; }
+.sec { left: 64px; font: 700 27px/1 "Songti SC", serif; }
+.col { font: 600 17px/1 "Songti SC", serif; color: var(--ink); white-space: nowrap; }
+.node {
+  position: absolute; display: flex; align-items: center; gap: 10px;
+  padding: 9px 14px; border-radius: 3px; font-size: 15.5px; line-height: 1.38; text-align: center;
+}
+.node .t { flex: 1; }
+.node .s { display: block; font-size: 13px; line-height: 1.4; margin-top: 2px; }
+.claude { background: var(--cobalt); color: #fff; }
+.claude .s { color: #C3CEEB; }
+.model { background: var(--wash); }
+.model .s { color: var(--slate); }
+.codex { border: 1.5px solid var(--codex); color: #474F61; }
+.listen { border: 1.5px dashed var(--cobalt); color: var(--cobalt); }
+.listen .s { color: var(--cobalt-soft); }
+.author { border: 1.5px solid var(--seal); background: #fff; text-align: left; padding-left: 8px; }
+.author .s { color: var(--slate); }
+.seal {
+  flex: none; width: 30px; height: 30px; border-radius: 2px; background: var(--seal); color: #fff;
+  font: 900 19px/30px "Songti SC", serif; text-align: center;
+}
+.seal.sm { width: 22px; height: 22px; font-size: 14px; line-height: 22px; }
+.lbl { position: absolute; font-size: 13.5px; color: var(--cobalt); white-space: nowrap; }
+.v { writing-mode: vertical-rl; letter-spacing: .15em; }
+.note { position: absolute; font-size: 14px; line-height: 1.5; color: var(--slate); }
+.date { position: absolute; font: 400 18px/1 "Times", serif; color: var(--ink); }
+.ver { position: absolute; font: 400 15px/1 "Times", serif; color: var(--cobalt); white-space: nowrap; }
+.cell { position: absolute; font-size: 14px; line-height: 1.45; color: var(--ink); }
+.who { display: flex; align-items: flex-start; gap: 7px; margin-bottom: 7px; }
+.who span:last-child { padding-top: 1px; }
+.foot { left: 64px; font-size: 13px; color: var(--slate); }
+</style>
+</head>
+<body data-h="1680" style="height:1680px">
+<svg id="g" width="1200" height="1680">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#22408C"/>
+    </marker>
+    <marker id="ahs" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#7F92C4"/>
+    </marker>
+  </defs>
+</svg>
+
+<h1>《China》的做片工作流</h1>
+<p class="abs lede">2026-11-27 到 12-02，画面从 V5 改到 V9.15，配乐做到 score23。V5 起新写的提示词和代码都出自 Claude Code；作者 zahT3 在红印处拍板：说、选、看、批、听、定。</p>
+<div class="abs legend">
+  <span class="key"><span class="seal sm">印</span>作者拍板</span>
+  <span class="key"><span class="sw" style="background:var(--cobalt)"></span>Claude Code</span>
+  <span class="key"><span class="sw" style="background:var(--wash)"></span>生成模型</span>
+  <span class="key"><span class="sw" style="border:1.5px dashed var(--cobalt)"></span>AI 听审</span>
+  <span class="key"><span class="sw" style="border:1.5px solid var(--codex)"></span>Codex</span>
+</div>
+
+<div class="abs sec" style="top:300px">一圈怎么走</div>
+
+<script>
+const svg = document.getElementById('g');
+const NS = 'http://www.w3.org/2000/svg';
+const N = {};
+const COBALT = '#22408C', SOFT = '#7F92C4';
+
+function el(tag, cls, html, css) {
+  const d = document.createElement(tag);
+  if (cls) d.className = cls;
+  if (html != null) d.innerHTML = html;
+  if (css) Object.assign(d.style, css);
+  document.body.appendChild(d);
+  return d;
+}
+// A node centred on (cx, cy); its height follows the text.
+function node(id, kind, cx, cy, w, text, sub, seal) {
+  const d = el('div', 'node ' + kind,
+    (seal ? `<span class="seal">${seal}</span>` : '') +
+    `<span class="t">${text}${sub ? `<span class="s">${sub}</span>` : ''}</span>`,
+    { width: w + 'px' });
+  const h = d.getBoundingClientRect().height;
+  d.style.left = (cx - w / 2) + 'px';
+  d.style.top = (cy - h / 2) + 'px';
+  N[id] = { cx, cy, l: cx - w / 2, r: cx + w / 2, t: cy - h / 2, b: cy + h / 2 };
+}
+function path(d, o = {}) {
+  const p = document.createElementNS(NS, 'path');
+  p.setAttribute('d', d);
+  p.setAttribute('fill', o.fill || 'none');
+  p.setAttribute('stroke', o.color || COBALT);
+  p.setAttribute('stroke-width', o.width || 1.6);
+  if (o.dash) p.setAttribute('stroke-dasharray', o.dash);
+  if (o.arrow !== false) p.setAttribute('marker-end', o.soft ? 'url(#ahs)' : 'url(#ah)');
+  svg.appendChild(p);
+  return p;
+}
+// Orthogonal connector with rounded corners through the given points.
+function poly(pts, o = {}, r = 12) {
+  let d = `M${pts[0][0]},${pts[0][1]}`;
+  for (let i = 1; i < pts.length - 1; i++) {
+    const [x0, y0] = pts[i - 1], [x1, y1] = pts[i], [x2, y2] = pts[i + 1];
+    const d1 = Math.hypot(x1 - x0, y1 - y0), d2 = Math.hypot(x2 - x1, y2 - y1);
+    const rr = Math.min(r, d1 / 2, d2 / 2);
+    d += ` L${x1 - (x1 - x0) / d1 * rr},${y1 - (y1 - y0) / d1 * rr}` +
+         ` Q${x1},${y1} ${x1 + (x2 - x1) / d2 * rr},${y1 + (y2 - y1) / d2 * rr}`;
+  }
+  const z = pts[pts.length - 1];
+  return path(d + ` L${z[0]},${z[1]}`, o);
+}
+function lbl(text, x, y, cls = '', css = {}) {
+  return el('div', 'lbl ' + cls, text, Object.assign({ left: x + 'px', top: y + 'px' }, css));
+}
+const G = 3; // gap between a line end and the box it points at
+const down = (a, b) => poly([[N[a].cx, N[a].b], [N[b].cx, N[b].t - G]]);
+
+// ---------- 一圈怎么走 ----------
+node('cx', 'codex', 600, 368, 250, 'Codex 做的 V1–V4 和交接文档');
+node('say', 'author', 600, 462, 330, '作者说喜欢参考片的哪一点',
+  '例：前后两镜换了材质，眼睛还能顺着同一根线看下去', '说');
+down('cx', 'say');
+
+const PX = 250, MX = 990, ROW = [566, 658, 750, 842, 934, 1026];
+el('div', 'abs col', '画面：每一版走一圈', { left: '125px', top: '494px' });
+el('div', 'abs col', '配乐：每一版走一圈', { left: '880px', top: '494px' });
+
+node('p1', 'claude', PX, ROW[0], 250, '量参考片，写成能量的规则', '例：弧顶都锁在画高 50.5%');
+node('p2', 'model', PX, ROW[1], 250, '生成候选镜头', 'Seedream、GPT Image、Seedance');
+node('p3', 'author', PX, ROW[2], 250, '作者挑、打分', '第一轮给 206 个候选打分', '选');
+node('p4', 'claude', PX, ROW[3], 250, '从分数里总结口味', '第一轮的结论：要“真”');
+node('p5', 'claude', PX, ROW[4], 250, '出一版', 'V5 到 V9.15');
+node('p6', 'author', PX, ROW[5], 250, '作者看片，转来观众意见', 'Claude 没法原速带声音看片', '看');
+node('q', 'claude', 520, ROW[5], 180, '逐条判断意见<br>量差距，列改法');
+node('r1', 'claude', 760, ROW[5], 180, '报价', '模型、张数、单价、合计');
+node('r2', 'author', 760, ROW[3], 180, '作者批准', null, '批');
+
+node('m1', 'claude', MX, ROW[0], 220, '量参考片的配乐', '低音、声部、起音有多密');
+node('m2', 'model', MX, ROW[1], 220, '生成乐器独奏素材', 'Lyria，每条 $0.04');
+node('m3', 'claude', MX, ROW[2], 220, '代码切音，按拍子编排');
+node('m4', 'claude', MX, ROW[3], 220, '量剪点上的起音和响度');
+node('m5', 'listen', MX, ROW[4], 220, '几家 AI 模型盲听', '后几轮才加');
+node('m6', 'author', MX, ROW[5], 220, '作者听', 'Claude 听不见', '听');
+
+// split from the author's brief into the two columns
+const sy = 530;
+poly([[600, N.say.b], [600, sy], [PX, sy], [PX, N.p1.t - G]]);
+poly([[600, sy], [MX, sy], [MX, N.m1.t - G]]);
+
+['p1', 'p2', 'p3', 'p4', 'p5', 'p6'].reduce((a, b) => (down(a, b), b));
+['m1', 'm2', 'm3', 'm4', 'm5', 'm6'].reduce((a, b) => (down(a, b), b));
+
+// picture loop: comments → fixes; free fixes go straight back, paid ones need approval
+poly([[N.p6.r, ROW[5]], [N.q.l - G, ROW[5]]]);
+lbl('有意见', N.p6.r + 10, ROW[5] - 24);
+poly([[N.q.cx, N.q.t], [N.q.cx, ROW[4]], [N.p5.r + G, ROW[4]]]);
+lbl('不花钱：直接改代码、改取景', N.q.cx + 10, ROW[4] + 8);
+poly([[N.q.r, ROW[5]], [N.r1.l - G, ROW[5]]]);
+lbl('要花钱', N.q.r + 9, ROW[5] - 24);
+poly([[N.r1.cx, N.r1.t], [N.r2.cx, N.r2.b + G]]);
+poly([[N.r2.cx, N.r2.t], [N.r2.cx, ROW[1]], [N.p2.r + G, ROW[1]]]);
+lbl('批了才生成', N.r2.cx + 10, ROW[1] + 8);
+
+// music loop: back to arranging; dotted when material is missing
+const rx = 1122;
+poly([[N.m6.r, ROW[5]], [rx, ROW[5]], [rx, ROW[2]], [N.m3.r + G, ROW[2]]], {}, 10);
+lbl('没定：改了再听', rx + 6, ROW[3] - 44, 'v');
+const lx = 860;
+poly([[N.m3.l, ROW[2]], [lx, ROW[2]], [lx, ROW[1]], [N.m2.l - G, ROW[1]]], { color: SOFT, soft: true }, 8);
+lbl('缺素材', lx - 22, ROW[1] + 22, 'v', { color: SOFT });
+
+// both settle into the final mix
+const my = 1124;
+node('x', 'claude', 600, my, 140, '合成');
+node('f', 'author', 600, my + 88, 300, '作者定稿', '发布的是 V9.14 画面配 score23', '定');
+poly([[PX, N.p6.b], [PX, my], [N.x.l - G, my]]);
+lbl('画面定了', PX + 10, my - 26);
+poly([[MX, N.m6.b], [MX, my], [N.x.r + G, my]]);
+lbl('配乐定了', MX - 66, my - 26);
+down('x', 'f');
+
+// ---------- 走了多少圈 ----------
+const T = 1300;
+el('div', 'abs sec', '走了多少圈', { top: T + 'px' });
+el('div', 'note', '一道弧是一版画面', { right: '64px', top: (T + 8) + 'px' });
+
+const days = [
+  { d: '11-27', v: ['V5', 'V5b', 'V6', 'V6.1', 'V7', 'V7.1'], range: 'V5–V7.1',
+    m: '重混 V4 的音轨',
+    a: [['说', '交接时提要求'], ['选', '给 206 个候选打分'], ['批', '嫌贵：约 ¥122 没先报价']] },
+  { d: '11-28', v: ['V8', 'V8.1', 'V8.2', 'V8.3', 'V9', 'V9.1', 'V9.2'], range: 'V8–V9.2',
+    m: '', a: [['看', '转来 6 条观众意见'], ['批', 'V9 报价 ¥18']] },
+  { d: '11-30', v: ['V9.3', 'V9.4', 'V9.5', 'V9.6', 'V9.7', 'V9.8'], range: 'V9.3–V9.8',
+    m: 'score10–17，A、B、C', a: [['听', '要京剧锣鼓，否掉心跳'], ['批', 'V9.8 报价 ¥7.2']] },
+  { d: '12-01', v: ['V9.9', 'V9.10', 'V9.11', 'V9.12', 'V9.13', 'V9.14'], range: 'V9.9–V9.14',
+    m: 'score18–23', a: [['听', '嫌太杂，回京剧版做减法']] },
+  { d: '12-02', v: ['V9.15'], range: 'V9.15', note: '补修两段卡顿',
+    m: '', a: [['定', '定稿 score23']] },
+];
+const X0 = 150, X1 = 1136, U = 33, GAP = 22, MINW = 150;
+const widths = days.map(g => Math.max(g.v.length * U, MINW));
+const scale = (X1 - X0 - GAP * (days.length - 1)) / widths.reduce((a, b) => a + b);
+const lineY = T + 96, archH = 17, rows = { pic: lineY, mus: T + 166, aut: T + 204 };
+el('div', 'abs col', '画面', { left: '64px', top: (lineY - 2) + 'px' });
+el('div', 'abs col', '配乐', { left: '64px', top: (rows.mus + 1) + 'px' });
+el('div', 'abs col', '作者', { left: '64px', top: (rows.aut + 4) + 'px' });
+path(`M${X0},${lineY} L${X1},${lineY}`, { arrow: false, width: 1, color: SOFT });
+
+let x = X0;
+days.forEach((g, i) => {
+  const w = widths[i] * scale;
+  el('div', 'date', g.d, { left: x + 'px', top: (T + 54) + 'px' });
+  const aw = U - 5, x0 = x + (g.v.length === 1 ? 0 : (w - g.v.length * U) / 2);
+  g.v.forEach((v, j) => {
+    const a = x0 + j * U + 2.5, b = a + aw, c = 2 * lineY - (lineY + archH);
+    const shipped = v === 'V9.14';
+    path(`M${a},${lineY + archH} Q${(a + b) / 2},${c} ${b},${lineY + archH}`,
+      { arrow: false, width: 1.6, fill: shipped ? COBALT : '#DCE4F2' });
+    if (shipped) lbl('发布 V9.14', (a + b) / 2 - 34, lineY - 26);
+  });
+  el('div', 'ver', g.range + (g.note ? `<span style="font:13px 'PingFang SC';color:var(--slate)">　${g.note}</span>` : ''),
+    { left: x + 'px', top: (lineY + archH + 10) + 'px' });
+  el('div', 'cell', g.m || '<span style="color:#A9B0BE">—</span>', { left: x + 'px', top: rows.mus + 'px', width: w + 'px' });
+  el('div', 'cell', g.a.map(([s, t]) => `<div class="who"><span class="seal sm">${s}</span><span>${t}</span></div>`).join(''),
+    { left: x + 'px', top: rows.aut + 'px', width: (w + GAP) + 'px' });
+  x += w + GAP;
+});
+
+el('div', 'abs foot', '据本仓库的工作记录整理。图的源文件是 docs/workflow-china.html。', { top: '1630px' });
+</script>
+</body>
+</html>

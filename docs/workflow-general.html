@@ -1,0 +1,188 @@
+<!doctype html>
+<!--
+  用 coding agent 做短片的流程（从《China》倒推的通用版），讲解图的源文件。
+  用 render.sh 渲染成 workflow-general.png（2 倍图）。字体用 macOS 自带的宋体-简、苹方-简和 Times。
+  中间的直线是该走的路；右边每个虚线圈是《China》当时在这一步绕的弯。红印是作者拍板，蓝点是 agent 做。
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>用 coding agent 做短片的流程</title>
+<style>
+:root {
+  --paper: #F5F7F8;
+  --cobalt: #22408C;
+  --cobalt-soft: #7F92C4;
+  --wash: #DCE4F2;
+  --ink: #1A2236;
+  --slate: #586176;
+  --seal: #B3322B;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--paper); }
+body {
+  position: relative; width: 1200px; overflow: hidden;
+  font-family: "PingFang SC", sans-serif; color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+svg#g { position: absolute; left: 0; top: 0; overflow: visible; }
+.abs { position: absolute; }
+h1 { position: absolute; left: 64px; top: 52px; font: 700 46px/1.15 "Times", "Songti SC", serif; letter-spacing: .02em; }
+.lede { left: 64px; top: 124px; width: 920px; font-size: 19px; line-height: 1.65; }
+.legend { left: 64px; top: 218px; display: flex; gap: 30px; align-items: center; font-size: 15px; color: var(--slate); }
+.key { display: flex; align-items: center; gap: 9px; }
+.phase { position: absolute; left: 64px; font: 700 23px/1 "Songti SC", serif; color: var(--ink); white-space: nowrap; }
+.num { position: absolute; width: 36px; text-align: right; font: 400 30px/1 "Times", serif; color: var(--cobalt); }
+.step { position: absolute; width: 448px; }
+.tt { font: 700 20px/1.35 "Songti SC", serif; }
+.how { margin-top: 6px; font-size: 15px; line-height: 1.6; color: var(--slate); }
+.side { position: absolute; width: 404px; font-size: 14.5px; line-height: 1.6; }
+.side .cost { margin-top: 4px; font-weight: 600; color: var(--cobalt); }
+.side.plain { color: var(--slate); }
+.seal {
+  position: absolute; width: 30px; height: 30px; border-radius: 2px; background: var(--seal); color: #fff;
+  font: 900 19px/30px "Songti SC", serif; text-align: center;
+}
+.seal.sm { position: static; width: 22px; height: 22px; font-size: 14px; line-height: 22px; }
+.lbl { position: absolute; font-size: 13.5px; color: var(--cobalt); white-space: nowrap; }
+.v { writing-mode: vertical-rl; letter-spacing: .15em; }
+.foot { left: 64px; font-size: 13px; color: var(--slate); }
+</style>
+</head>
+<body data-h="2079" style="height:2079px">
+<svg id="g" width="1200" height="2079">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#22408C"/>
+    </marker>
+    <marker id="ahs" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#7F92C4"/>
+    </marker>
+  </defs>
+</svg>
+
+<h1>用 coding agent 做短片的流程</h1>
+<p class="abs lede">从《China》倒推的通用版，顺序按事后看最省的走法排。中间的直线是该走的路，右边每个虚线圈是《China》当时在这一步绕的弯，和它的代价。</p>
+<div class="abs legend">
+  <span class="key"><span class="seal sm">印</span>作者拍板</span>
+  <span class="key"><svg width="22" height="22"><circle cx="11" cy="11" r="6" fill="#22408C"/></svg>agent 做</span>
+  <span class="key"><svg width="42" height="22"><path d="M2,3 H30 A8,8 0 0 1 30,19 H2" fill="none" stroke="#7F92C4" stroke-width="1.5" stroke-dasharray="5 4"/></svg>《China》当时绕的弯</span>
+</div>
+
+<script>
+const svg = document.getElementById('g');
+const NS = 'http://www.w3.org/2000/svg';
+const COBALT = '#22408C', SOFT = '#7F92C4';
+function el(tag, cls, html, css) {
+  const d = document.createElement(tag);
+  if (cls) d.className = cls;
+  if (html != null) d.innerHTML = html;
+  if (css) Object.assign(d.style, css);
+  document.body.appendChild(d);
+  return d;
+}
+function path(d, o = {}) {
+  const p = document.createElementNS(NS, o.tag || 'path');
+  p.setAttribute('d', d);
+  p.setAttribute('fill', 'none');
+  p.setAttribute('stroke', o.color || COBALT);
+  p.setAttribute('stroke-width', o.width || 1.6);
+  if (o.dash) p.setAttribute('stroke-dasharray', o.dash);
+  if (o.arrow) p.setAttribute('marker-end', o.soft ? 'url(#ahs)' : 'url(#ah)');
+  svg.insertBefore(p, o.under ? svg.children[1] : null);
+  return p;
+}
+
+const steps = [
+  { phase: '定标准（开工时做一次）' },
+  { n: 1, seal: '说', title: '说清喜欢参考片的哪一点，量成规则',
+    how: '作者说感受；agent 去量参考片是怎么做到的，写成能量的数字，做成检查工具。',
+    detour: 'V5 的弧顶靠目测对位，剪点上的线平均跳 45 像素左右。作者要“心跳加速”，Claude 照字面加了心跳声和一刀硬切，被否；参考片靠的是音乐越来越密、越来越亮。',
+    cost: '代价：多做一版 V5b；配乐白做一轮 score15' },
+  { n: 2, seal: '选', title: '先出一批便宜的候选，让作者打分',
+    how: 'agent 出候选、搭打分网页；作者打分；agent 从分数里总结口味，再出整版。',
+    detour: 'V6.1、V7 先按自己的理解给镜头加动作，之后才让作者打分。206 个候选里，被否的 94% 在动，喜欢的只有 48% 在动：要的是“真”，不是“动”。',
+    cost: '代价：到 V8 才按打分重选镜头' },
+  { n: 3, title: '提示词只写主体本身',
+    how: 'agent 写提示词。<br>要某种形状，就挑本来就长那样的主体，不让模型去凑。',
+    detour: '《China》每镜要有一道弧，剪点上接到下一镜。提示词规定了这道弧，长卷、黄山、梯田就被捏成同一个半圆顶，观众说假；反过来让弧顺着地形走，剪点上又接不住。',
+    cost: '代价：匹配剪辑断了两版（V9、V9.1）' },
+  { phase: '每一版走一圈：第 4 到 7 步' },
+  { n: 4, seal: '看', title: '出一版，先量再交给作者看',
+    how: 'agent 先拿第 1 步的工具量一遍；<br>作者按原速带声音看片，转来别人的意见。',
+    note: '为什么要人看：Claude 没法按正常速度连着声音看片，也听不见。节奏和好不好看，只能人看。' },
+  { n: 5, title: '意见逐条判断，找共同的原因',
+    how: 'agent 逐条判断成不成立，附证据，再列改法。',
+    note: '例：11-28 的 6 条观众意见里，3 处“假”是同一个原因，就是第 3 步那条写进提示词的构图规则。' },
+  { n: 6, seal: '批', title: '花钱先报价，作者批了再生成',
+    how: 'agent 写清模型、分辨率、数量、单价、合计、重试上限；<br>默认用够用的最便宜一档，不花钱的改法直接做。',
+    detour: '11-27 没报价，Seedance 2.5 1080p 出了 7 段视频，Seedream pro 出了 21 张大图。后来 Seedance 2.0 mini 720p 一段 4 秒约 ¥2，就够用。',
+    cost: '代价：约 ¥122，29 秒视频当时只用上 11 秒' },
+  { n: 7, title: '生成后逐帧查结构和卡顿',
+    how: 'agent 对照实物查结构，量相邻帧的位移。<br>结构错了先改首帧，再重新生成。',
+    detour: '天眼只有两根索、没有塔，馈源舱躺在锅里。有的 Seedance 片段每 4 帧有一步跳约 2 倍，慢镜头里肉眼看不出，只能量。',
+    cost: '代价：天眼重做一次（V9.8 到 V9.10）' },
+  { phase: '配乐（和画面同时走）' },
+  { n: 8, seal: '听', title: '独奏素材加代码编排，从少几层声部开始',
+    how: 'agent 量参考配乐的做法，生成单件乐器的独奏；<br>用代码按拍子编排，作者听了定。',
+    detour: '写合奏的提示词出了 8 段，没有一段能用，回来的是西洋管弦、架子鼓和女高音。score18 又加了管弦、古琴、古筝和更多鼓，作者嫌“太杂揉了”。',
+    cost: '代价：回京剧版做减法，到 score23 才定' },
+  { phase: '收尾' },
+  { n: 9, seal: '定', title: '合成后整片再量一遍，作者定稿',
+    how: 'agent 把弧、剪点、卡顿、响度全片各量一遍，修过的片段再量；作者定稿。',
+    detour: '两段视频重排帧时相位差了一帧，反而成了“快快慢慢”。修完没再量，跟着 V9.14 发了出去；做幕后片时整片一量才发现。',
+    cost: '代价：发布后补修一版 V9.15' },
+  { n: 10, title: '每一版留记录，手工步骤存成脚本',
+    how: 'agent 按版本另存剪辑表，每版记一行改了什么、花了多少。<br>换 agent、开新会话，都靠它接上。',
+    detour: '14 个剪辑表、每版一行记录都在。但三张手工调过的底图和一部分首帧取景，当时用一次性命令做，没存成脚本。',
+    cost: '代价：开源时只能拿成品倒推参数' },
+];
+
+const ML = 600, LOOP_R = 1136, SX = 672;
+let y = 292;
+const st = {};
+steps.forEach(s => {
+  if (s.phase) { el('div', 'phase', s.phase, { top: (y + 8) + 'px' }); y += 58; return; }
+  el('div', 'num', String(s.n), { left: '64px', top: (y - 1) + 'px' });
+  const L = el('div', 'step', `<div class="tt">${s.title}</div><div class="how">${s.how}</div>`,
+    { left: '112px', top: y + 'px' });
+  const yt = y + 14;
+  const sideTop = s.detour ? yt + 16 : yt - 10;
+  const R = el('div', 'side' + (s.detour ? '' : ' plain'),
+    s.detour ? `${s.detour}<div class="cost">${s.cost}</div>` : s.note,
+    { left: SX + 'px', top: sideTop + 'px' });
+  const lh = L.getBoundingClientRect().height, rb = sideTop + R.getBoundingClientRect().height;
+  if (s.detour) {
+    // the detour leaves the line, loops round the story and rejoins it lower down
+    const yb = rb + 14, r = Math.min(56, (yb - yt) / 2);
+    path(`M${ML},${yt} H${LOOP_R - r} A${r},${r} 0 0 1 ${LOOP_R},${yt + r} V${yb - r} A${r},${r} 0 0 1 ${LOOP_R - r},${yb} H${ML + 4}`,
+      { color: SOFT, dash: '6 5', width: 1.5, arrow: true, soft: true, under: true });
+    st[s.n] = { yt, yb };
+  } else st[s.n] = { yt, yb: yt };
+  if (s.seal) el('div', 'seal', s.seal, { left: (ML - 15) + 'px', top: (yt - 15) + 'px' });
+  else {
+    const c = document.createElementNS(NS, 'circle');
+    c.setAttribute('cx', ML); c.setAttribute('cy', yt); c.setAttribute('r', 7); c.setAttribute('fill', COBALT);
+    svg.appendChild(c);
+  }
+  y = Math.max(y + lh, s.detour ? rb + 14 : rb) + 26;
+});
+
+// the route to take: one straight line through every step
+path(`M${ML},${st[1].yt} V${st[10].yb}`, { width: 2.2, under: true });
+
+// steps 4–7 repeat for every version
+const x0 = 40, a = st[7].yt, b = st[4].yt, r = 10;
+path(`M${58},${a} H${x0 + r} Q${x0},${a} ${x0},${a - r} V${b + r} Q${x0},${b} ${x0 + r},${b} H${60}`, { arrow: true });
+el('div', 'lbl v', '下一版', { left: (x0 - 24) + 'px', top: ((a + b) / 2 - 28) + 'px' });
+
+const H = Math.ceil(y + 40);
+el('div', 'abs foot', '例子和数字来自《China》的工作记录；当时实际怎么走的，见 docs/workflow-china.png。图的源文件是 docs/workflow-general.html。',
+  { top: (H - 20) + 'px' });
+// render.sh reads the final height from data-h after this script has run
+document.body.dataset.h = H + 30;
+document.body.style.height = (H + 30) + 'px';
+svg.setAttribute('height', H + 30);
+</script>
+</body>
+</html>

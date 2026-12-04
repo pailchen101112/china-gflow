@@ -1,0 +1,205 @@
+<!doctype html>
+<!--
+  Making a short film with a coding agent (the general version, worked back from China): source of the diagram.
+  English version of workflow-general.html. Render with render.sh to workflow-general-en.png (2x).
+  Fonts: Times, Helvetica Neue, and Songti SC for the seal characters (all ship with macOS).
+  The straight line is the route to take; each dashed loop on the right is the detour China took at that step.
+  Red seals are the author's calls; blue dots are steps the agent does.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Making a short film with a coding agent</title>
+<style>
+:root {
+  --paper: #F5F7F8;
+  --cobalt: #22408C;
+  --cobalt-soft: #7F92C4;
+  --wash: #DCE4F2;
+  --ink: #1A2236;
+  --slate: #586176;
+  --seal: #B3322B;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--paper); }
+body {
+  position: relative; width: 1200px; overflow: hidden;
+  font-family: "Helvetica Neue", "PingFang SC", sans-serif; color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+svg#g { position: absolute; left: 0; top: 0; overflow: visible; }
+.abs { position: absolute; }
+h1 { position: absolute; left: 64px; top: 52px; font: 700 46px/1.15 "Times", serif; letter-spacing: .005em; }
+.lede { left: 64px; top: 124px; width: 1000px; font-size: 18.5px; line-height: 1.6; text-wrap: pretty; }
+.legend { left: 64px; display: flex; gap: 30px; align-items: center; font-size: 15px; color: var(--slate); }
+.legend.calls { gap: 20px; }
+.key { display: flex; align-items: center; gap: 8px; }
+.phase { position: absolute; left: 64px; font: 700 24px/1 "Times", serif; color: var(--ink); white-space: nowrap; }
+.num { position: absolute; width: 36px; text-align: right; font: 400 30px/1 "Times", serif; color: var(--cobalt); }
+.step { position: absolute; width: 456px; }
+.tt { font: 700 20.5px/1.28 "Times", serif; text-wrap: pretty; }
+.how { margin-top: 6px; font-size: 14.5px; line-height: 1.55; color: var(--slate); text-wrap: pretty; }
+.side { position: absolute; width: 410px; font-size: 14px; line-height: 1.55; text-wrap: pretty; }
+.side .cost { margin-top: 5px; font-weight: 600; color: var(--cobalt); }
+.side.plain { color: var(--slate); }
+.seal {
+  position: absolute; width: 30px; height: 30px; border-radius: 2px; background: var(--seal); color: #fff;
+  font: 900 19px/30px "Songti SC", serif; text-align: center;
+}
+.seal.sm { position: static; width: 22px; height: 22px; font-size: 14px; line-height: 22px; flex: none; }
+.lbl { position: absolute; font-size: 13.5px; color: var(--cobalt); white-space: nowrap; }
+.v { writing-mode: vertical-rl; transform: rotate(180deg); letter-spacing: .04em; }
+.foot { left: 64px; font-size: 13px; color: var(--slate); }
+</style>
+</head>
+<body data-h="2400" style="height:2400px">
+<svg id="g" width="1200" height="2400">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#22408C"/>
+    </marker>
+    <marker id="ahs" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#7F92C4"/>
+    </marker>
+  </defs>
+</svg>
+
+<h1>Making a short film with a coding agent</h1>
+<p class="abs lede" id="lede">The general version, worked back from <i>China</i> and ordered the way that would have cost least in hindsight. The straight line is the route to take; each dashed loop on the right is the detour <i>China</i> took at that step, and what it cost.</p>
+<div class="abs legend calls" id="lg1">
+  <span>The author’s calls, as red seals:</span>
+  <span class="key"><span class="seal sm">说</span>say</span>
+  <span class="key"><span class="seal sm">选</span>pick</span>
+  <span class="key"><span class="seal sm">看</span>watch</span>
+  <span class="key"><span class="seal sm">批</span>approve</span>
+  <span class="key"><span class="seal sm">听</span>listen</span>
+  <span class="key"><span class="seal sm">定</span>sign off</span>
+</div>
+<div class="abs legend" id="lg2">
+  <span class="key"><svg width="22" height="22"><circle cx="11" cy="11" r="6" fill="#22408C"/></svg><span>the agent does it</span></span>
+  <span class="key"><svg width="42" height="22"><path d="M2,3 H30 A8,8 0 0 1 30,19 H2" fill="none" stroke="#7F92C4" stroke-width="1.5" stroke-dasharray="5 4"/></svg><span>the detour <i>China</i> took</span></span>
+</div>
+
+<script>
+const svg = document.getElementById('g');
+const NS = 'http://www.w3.org/2000/svg';
+const COBALT = '#22408C', SOFT = '#7F92C4';
+function el(tag, cls, html, css) {
+  const d = document.createElement(tag);
+  if (cls) d.className = cls;
+  if (html != null) d.innerHTML = html;
+  if (css) Object.assign(d.style, css);
+  document.body.appendChild(d);
+  return d;
+}
+function path(d, o = {}) {
+  const p = document.createElementNS(NS, o.tag || 'path');
+  p.setAttribute('d', d);
+  p.setAttribute('fill', 'none');
+  p.setAttribute('stroke', o.color || COBALT);
+  p.setAttribute('stroke-width', o.width || 1.6);
+  if (o.dash) p.setAttribute('stroke-dasharray', o.dash);
+  if (o.arrow) p.setAttribute('marker-end', o.soft ? 'url(#ahs)' : 'url(#ah)');
+  svg.insertBefore(p, o.under ? svg.children[1] : null);
+  return p;
+}
+const bottom = e => e.offsetTop + e.offsetHeight;
+
+// the lede may wrap to two or three lines: hang the legend rows under it
+const lede = document.getElementById('lede'), lg1 = document.getElementById('lg1'), lg2 = document.getElementById('lg2');
+lg1.style.top = (bottom(lede) + 20) + 'px';
+lg2.style.top = (bottom(lg1) + 12) + 'px';
+
+const steps = [
+  { phase: 'Set the standard (once, at the start)' },
+  { n: 1, seal: '说', title: 'Say what you like in the reference film, and measure it into rules',
+    how: 'The author names a feeling; the agent measures how the reference film does it, writes that down as numbers and builds a tool to check them.',
+    detour: 'V5 lined up the arc crests by eye, and the line jumped about 45 px on average at each cut. The author asked for “a racing heartbeat”; Claude took it literally and added a heartbeat sound and a hard cut, and both were rejected. The reference films do it with music that gets denser and brighter.',
+    cost: 'Cost: an extra version, V5b, and a wasted round of music, score15' },
+  { n: 2, seal: '选', title: 'Make a batch of cheap candidates first, and let the author rate them',
+    how: 'The agent makes candidates and a rating page; the author rates them; the agent sums up the taste from the ratings, then builds the full cut.',
+    detour: 'V6.1 and V7 added motion to the shots on Claude’s own reading, before anything was rated. Of 206 rated candidates, 94% of the rejected ones moved, against 48% of the liked ones: the author wanted “real”, not “moving”.',
+    cost: 'Cost: shots were only re-picked from the ratings at V8' },
+  { n: 3, title: 'Prompt for the subject itself',
+    how: 'The agent writes the prompts.<br>If you need a shape, pick a subject that already has it; don’t ask the model to force it.',
+    detour: 'Every shot in <i>China</i> carries an arc that hands over to the next shot at the cut. When the prompts prescribed the arc, the handscroll, Huangshan and the rice terraces were all squeezed into the same dome, and viewers called it fake. Letting the arc follow the terrain instead broke the hand-over at the cuts.',
+    cost: 'Cost: the match cuts were broken for two versions, V9 and V9.1' },
+  { phase: 'One loop per version: steps 4 to 7' },
+  { n: 4, seal: '看', title: 'Make a version, and measure it before the author watches',
+    how: 'The agent first measures it with the tools from step 1;<br>the author watches at normal speed with sound and passes on other people’s comments.',
+    note: 'Why a person watches: Claude can’t watch a film at normal speed with sound, and can’t hear. Pace, and whether it looks good, only a person can judge.' },
+  { n: 5, title: 'Judge each comment, and look for a common cause',
+    how: 'The agent decides whether each comment holds, attaches evidence, then lists fixes.',
+    note: 'Example: among six viewer comments on 28 Nov, three places called “fake” had one cause: the composition rule written into the prompts in step 3.' },
+  { n: 6, seal: '批', title: 'Quote before spending, and generate after the author approves',
+    how: 'The agent quotes model, resolution, quantity, unit price, total and retry cap, defaults to the cheapest tier that will do, and makes free fixes straight away.',
+    detour: 'On 27 Nov nothing was quoted: Seedance 2.5 at 1080p made 7 video clips and Seedream pro made 21 large stills. Later, Seedance 2.0 mini at 720p, about ¥2 per 4-second clip, proved good enough.',
+    cost: 'Cost: about ¥122; of 29 s of video, only 11 s was used at the time' },
+  { n: 7, title: 'Check structure and judder frame by frame after generating',
+    how: 'The agent checks structure against the real thing and measures the movement between frames.<br>If the structure is wrong, fix the first frame, then generate again.',
+    detour: 'The FAST telescope came out with two cables and no towers, its feed cabin lying in the dish. Some Seedance clips jump about twice as far every 4th frame; in slow shots the eye can’t see it, only measurement can.',
+    cost: 'Cost: FAST redone once, V9.8 to V9.10' },
+  { phase: 'Music (alongside the picture)' },
+  { n: 8, seal: '听', title: 'Arrange solo takes with code, and start with only a few layers',
+    how: 'The agent measures how the reference score works and generates a solo take for each instrument; code arranges them on the beat, and the author listens and decides.',
+    detour: 'Prompts for an ensemble gave 8 takes and none was usable: back came a Western orchestra, a drum kit and a soprano. score18 then added orchestra, guqin, guzheng and more drums, and the author found it “too much of a jumble”.',
+    cost: 'Cost: back to the Peking opera version to strip it down, settled only at score23' },
+  { phase: 'Finishing' },
+  { n: 9, seal: '定', title: 'Measure the whole film again after the mix; the author signs off',
+    how: 'The agent measures arcs, cuts, judder and loudness across the whole film, and measures fixed clips again; the author signs off.',
+    detour: 'When two clips were re-timed, the phase was off by one frame, so they came out “fast-fast-slow-slow”. Nobody measured again after the fix; it shipped with V9.14 and was only found when the whole film was measured for the making-of.',
+    cost: 'Cost: a patch version after release, V9.15' },
+  { n: 10, title: 'Keep a record of every version, and save manual steps as scripts',
+    how: 'The agent saves a cut list per version and logs one line each: what changed, what it cost.<br>A new agent or a new session picks up from there.',
+    detour: 'All 14 cut lists and the one-line log are there. But three hand-adjusted plates and some first-frame framings were made with one-off commands and never saved as scripts.',
+    cost: 'Cost: when open-sourcing, the parameters had to be worked back from the finished files' },
+];
+
+const ML = 600, LOOP_R = 1136, SX = 668;
+let y = bottom(lg2) + 44;
+const st = {};
+steps.forEach(s => {
+  if (s.phase) { el('div', 'phase', s.phase, { top: (y + 8) + 'px' }); y += 58; return; }
+  el('div', 'num', String(s.n), { left: '64px', top: (y - 1) + 'px' });
+  const L = el('div', 'step', `<div class="tt">${s.title}</div><div class="how">${s.how}</div>`,
+    { left: '112px', top: y + 'px' });
+  const yt = y + 14;
+  const sideTop = s.detour ? yt + 16 : yt - 10;
+  const R = el('div', 'side' + (s.detour ? '' : ' plain'),
+    s.detour ? `${s.detour}<div class="cost">${s.cost}</div>` : s.note,
+    { left: SX + 'px', top: sideTop + 'px' });
+  const lh = L.getBoundingClientRect().height, rb = sideTop + R.getBoundingClientRect().height;
+  if (s.detour) {
+    // the detour leaves the line, loops round the story and rejoins it lower down
+    const yb = rb + 14, r = Math.min(56, (yb - yt) / 2);
+    path(`M${ML},${yt} H${LOOP_R - r} A${r},${r} 0 0 1 ${LOOP_R},${yt + r} V${yb - r} A${r},${r} 0 0 1 ${LOOP_R - r},${yb} H${ML + 4}`,
+      { color: SOFT, dash: '6 5', width: 1.5, arrow: true, soft: true, under: true });
+    st[s.n] = { yt, yb };
+  } else st[s.n] = { yt, yb: yt };
+  if (s.seal) el('div', 'seal', s.seal, { left: (ML - 15) + 'px', top: (yt - 15) + 'px' });
+  else {
+    const c = document.createElementNS(NS, 'circle');
+    c.setAttribute('cx', ML); c.setAttribute('cy', yt); c.setAttribute('r', 7); c.setAttribute('fill', COBALT);
+    svg.appendChild(c);
+  }
+  y = Math.max(y + lh, s.detour ? rb + 14 : rb) + 26;
+});
+
+// the route to take: one straight line through every step
+path(`M${ML},${st[1].yt} V${st[10].yb}`, { width: 2.2, under: true });
+
+// steps 4–7 repeat for every version
+const x0 = 40, a = st[7].yt, b = st[4].yt, r = 10;
+path(`M${58},${a} H${x0 + r} Q${x0},${a} ${x0},${a - r} V${b + r} Q${x0},${b} ${x0 + r},${b} H${60}`, { arrow: true });
+el('div', 'lbl v', 'next version', { left: (x0 - 24) + 'px', top: ((a + b) / 2 - 42) + 'px' });
+
+const H = Math.ceil(y + 40);
+el('div', 'abs foot', 'Examples and numbers come from the working notes of <i>China</i>. How it actually went: docs/workflow-china.png (in Chinese). Source of this diagram: docs/workflow-general-en.html.',
+  { top: (H - 20) + 'px' });
+// render.sh reads the final height from data-h after this script has run
+document.body.dataset.h = H + 30;
+document.body.style.height = (H + 30) + 'px';
+svg.setAttribute('height', H + 30);
+</script>
+</body>
+</html>
