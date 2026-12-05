@@ -1,10 +1,12 @@
 # China
 
+**How a viral film about China, seen by over a million people, was made.**
+
 [简体中文](README.md) | English
 
 https://github.com/user-attachments/assets/fd29a0ce-001c-4222-89ee-8253418c479a
 
-The player shows a 720p copy (9.4 MB). [Download the 1080p film](https://github.com/zahT3/china/releases/latest) (V9.14, 119 MB, the version posted on Douyin and X).
+The player shows a 720p copy (9.4 MB). As of 5 December 2026 the film has 977,000 plays and the making-of video 400,000. [Download the 1080p film](https://github.com/zahT3/china/releases/latest) (V9.14, 119 MB, the version posted on Douyin and X).
 
 *China* is a 24-second film. Each of its 36 shots carries an arc whose crest sits on the same line, at 50.5% of the frame height, and every cut is a hard cut. zahT3 directed Claude Code through versions V5 to V9.15 between 27 November and 2 December 2026. This repository holds the code, prompts, working notes and tutorial, and the workflow drawn from them.
 

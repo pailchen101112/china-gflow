@@ -1,10 +1,12 @@
 # 《China》
 
+**全网百万人看过的爆款中国宣传片是如何制作的？**
+
 简体中文 | [English](README.en.md)
 
 https://github.com/user-attachments/assets/fd29a0ce-001c-4222-89ee-8253418c479a
 
-上面播放的是 720p 压缩版（9.4 MB）。[下载 1080p 原片](https://github.com/zahT3/china/releases/latest)（V9.14，119 MB，就是发在抖音和 X 上的那一版）。
+上面播放的是 720p 压缩版（9.4 MB）。截至 2026 年 12 月 5 日，原片播放 97.7 万次，幕后制作视频 40 万次。[下载 1080p 原片](https://github.com/zahT3/china/releases/latest)（V9.14，119 MB，就是发在抖音和 X 上的那一版）。
 
 一支 24 秒的短片。36 个镜头里各有一道弧，弧顶都落在画高 50.5% 的同一条线上，镜头之间全是硬切。作者 zahT3 指导 Claude Code，在 2026 年 11 月 27 日到 12 月 2 日之间做了 V5 到 V9.15。这个仓库收录它的代码、提示词、工作记录和教程，以及从中整理出来的工作流。
 
