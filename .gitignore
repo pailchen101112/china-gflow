@@ -12,6 +12,7 @@
 /china-v5-claude/**/*.mov
 /china-v5-claude/**/*.wav
 /china-v5-claude/**/*.mp3
+/china-v5-claude/**/*.m4a
 /china-v5-claude/**/*.npy
 /china-v5-claude/**/*.blend
 /china-v5-claude/**/*.blend1
@@ -42,10 +43,15 @@
 *.jsonl
 
 # Python and macOS
+.venv/
 __pycache__/
 *.pyc
 .DS_Store
 
-# Keys stay in environment variables, never in files
+# Keys and local project caches stay out of commits
 .env
 .env.*
+.flow_project_id
+/china-v5-claude/.flow_project_id
+/china-v5-claude/lock.orig.json
+/release_Staging/

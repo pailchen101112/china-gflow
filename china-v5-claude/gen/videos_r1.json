@@ -1,0 +1,23 @@
+{
+ "v9c_terrace": {
+  "model": "doubao-seedance-2-0-260128",
+  "resolution": "1080p",
+  "duration": 5,
+  "image": "gen/first/v9c_terrace.png",
+  "prompt": "Gentle morning scene at the rice terraces: the small figure in the conical hat walks slowly to the right along the narrow earth path on the far edge of the flooded terrace, relaxed natural pace; the reflection in the calm water follows. Reflected clouds drift very slowly, soft ripples cross the water, pink morning mist drifts over the terraces behind. The camera stays fixed on a tripod: no camera movement, no zoom, no pan, no cut. Natural real-time motion, photographic realism, keep every detail of the first frame."
+ },
+ "v910_fast": {
+  "model": "doubao-seedance-2-0-mini-260615",
+  "resolution": "720p",
+  "duration": 4,
+  "image": "gen/stills910/fastfix_a.png",
+  "prompt": "Morning mist drifts slowly between the karst peaks behind the giant radio telescope; thin veils of cloud move from left to right and the soft light on the peaks shifts gently. The feed cabin hangs still in the air from its six taut steel cables, swaying almost imperceptibly. The six lattice towers, the cables, the reflector panels, the ring truss and the peaks themselves stay exactly as they are; nothing is added and nothing disappears. The camera is locked off on a tripod: no camera movement, no zoom, no pan, no cut. Real-time natural motion, real physics, photographic realism, keep every detail of the first frame."
+ },
+ "v911_type": {
+  "model": "doubao-seedance-2-0-mini-260615",
+  "resolution": "720p",
+  "duration": 4,
+  "image": "gen/first/v911_type.png",
+  "prompt": "The round wooden type table turns slowly and steadily about its own centre, like a lazy Susan: the rows of carved type blocks glide from right to left along the curve of the rim at an even speed, new blocks coming in from the right edge. The rim of the table keeps exactly the same curve and stays at exactly the same height in the frame. The blocks keep their shape and their characters; nothing is added, nothing morphs. The wall behind stays still. The camera is locked off on a tripod: no camera movement, no zoom, no pan, no cut. Real-time natural motion, real physics, photographic realism."
+ }
+}

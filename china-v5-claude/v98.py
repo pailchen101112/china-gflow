@@ -60,10 +60,11 @@ frame=v9.frame
 
 # ---------- a signature in the water under the end title (only for cuts that define CREDIT)
 @lru_cache(None)
-def _credit(text,size,track=0.):
+def _credit(text,size,track=0.,font=None):
     """track: extra space between letters, in ems"""
     from PIL import ImageFont,ImageDraw
-    f=ImageFont.truetype('/System/Library/Fonts/Times.ttc',size*4);asc,desc=f.getmetrics();x=8.;xs=[]
+    fpath=font or ('/System/Library/Fonts/Supplemental/Songti.ttc' if any(ord(c)>127 for c in text) else '/System/Library/Fonts/Times.ttc')
+    f=ImageFont.truetype(fpath,size*4);asc,desc=f.getmetrics();x=8.;xs=[]
     for i,ch in enumerate(text):
         xs.append(x);x+=f.getlength(ch)+(f.getlength(text[i:i+2])-f.getlength(ch)-f.getlength(text[i+1]) if i+1<len(text) else 0)+track*size*4
     im=Image.new('L',(int(x-track*size*4)+16,asc+desc+16),0);d=ImageDraw.Draw(im)
@@ -73,7 +74,7 @@ _finish=v5b.finish
 def finish(img,k):
     c=getattr(cut_v98,'CREDIT',None)
     if c and k>=c['start']:
-        cov=_credit(c['text'],c['size'],c.get('track',0.))*c['opacity']*float(np.clip((k-c['start'])/c['fade'],0,1))
+        cov=_credit(c['text'],c['size'],c.get('track',0.),c.get('font'))*c['opacity']*float(np.clip((k-c['start'])/c['fade'],0,1))
         h,w=cov.shape;x=round(c['x']*W-w/2);y=round(c['y']*H-h/2);reg=img[y:y+h,x:x+w]
         img[y:y+h,x:x+w]=reg+cov[...,None]*(np.float32(c['ink'])-reg)
     return _finish(img,k)
