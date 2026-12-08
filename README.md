@@ -2,7 +2,7 @@
 
 **简体中文** | [English](README.en.md) | [原版 README (zahT3)](README.upstream.md)
 
-> **致谢与出处声明**：本项目基于 **[zahT3/china](https://github.com/zahT3/china)** 开源工程复刻与扩展。原片由 **zahT3** 指导 Claude Code 完成（V5–V9.15），字幕字形 `china-v4/lettering.py` 由 Codex 编写；剪法、`There’s / more to / discover` 字幕节奏与“36 道弧顶全部锁在画高 50.5% 同一条线上”的视觉规则借自 Anthropic 的 [Claude Opus 5.5 发布片](https://x.com/claudeai/status/2102435511222890900) 与 [Fable 5.2 发布片](https://x.com/claudeai/status/2119867114450268322)。
+> **致谢与出处声明**：本项目基于 **[zahT3/china](https://github.com/zahT3/china)** 开源工程复刻与扩展，**本复刻版（R1）全程由 陈家小厨 (@pailchen101112) 指导 Google Antigravity（搭载 Gemini 4 Carbon）协同 `ego-browser` + Google Flow 完成**。原工程（V5–V9.15）由 **zahT3** 指导 Claude Code 完成，字幕字形 `china-v4/lettering.py` 由 Codex 编写；剪法、`There’s / more to / discover` 字幕节奏与“36 道弧顶全部锁在画高 50.5% 同一条线上”的视觉规则借自 Anthropic 的 [Claude Opus 5.5 发布片](https://x.com/claudeai/status/2102435511222890900) 与 [Fable 5.2 发布片](https://x.com/claudeai/status/2119867114450268322)。
 
 [![《China》陈家小厨复刻版 36 个镜头中间帧全览](docs/contact-sheet-r1.jpg)](https://github.com/pailchen101112/china-gflow/releases/latest)
 
@@ -15,10 +15,11 @@
 
 ## 本项目做了什么？（与火山方舟原版对比）
 
-原工程依赖 **火山方舟（Seedream 5.0 Pro + Seedance 2.5 / 2.0 mini）+ GPT Image + OpenRouter**。本项目在不改动原片 36 镜剪辑骨架与物理渲染器精度的前提下，打通了 **Google Flow（Nano Banana 2.1 + Gemini Omni 1.2 Flash）+ `ego-browser` 零弹窗静默直连引擎**，并把原工程 `AGENTS.md` 中“没留脚本的一次性手工步骤”全部固化为确定性 Python 脚本：
+原工程由 Claude Code + Codex 搭配 **火山方舟（Seedream 5.0 Pro + Seedance 2.5 / 2.0 mini）+ GPT Image + OpenRouter** 完成。本项目则切换为**全栈 Google AI 工作流**：由 **Google Antigravity（Gemini 4 Carbon）** 担任主控 Agent，在不改动原片 36 镜剪辑骨架与物理渲染器精度的前提下，打通 **Google Flow（Nano Banana 2.1 + Gemini Omni 1.2 Flash）+ `ego-browser` 零弹窗静默直连引擎**，并把原工程 `AGENTS.md` 中“没留脚本的一次性手工步骤”全部固化为确定性 Python 脚本：
 
 | 维度 | 原版 ([zahT3/china](https://github.com/zahT3/china) V9.15) | 本复刻版 (`pailchen101112/china-gflow` R1) |
 |---|---|---|
+| **主控 Coding Agent 与模型** | Claude Code + Codex | **Google Antigravity（Gemini 4 Carbon）** |
 | **底图与首帧修图（34 张）** | Seedream 5.0 Pro + GPT Image（约 ¥9.6 + GPT Image 账单） | **Google Flow · Nano Banana 2.1**（wire key `BELUGA`，计入每日配额，**0 视频积分**） |
 | **图生视频（14 段）** | Seedance 2.5 (1080p) + 2.0 mini (720p)（单轮约 ¥91） | **Google Flow · Gemini Omni 1.2 Flash** 720p（13×4s + 1×5s，**共 171 Flow 积分**） |
 | **视频帧率与防卡顿** | Seedance 为 30fps 抽掉第 5 帧转 24fps，多段出现 2× 跳步卡顿，需 `retime.py` / `fillgaps.py` 修补 | Omni 1.2 Flash 输出**原生均匀 24/1 fps**（`cadence.py` 实测 12/14 段相位比 `0.95–1.05`）；新增 `extract_frames.py` 原生抽帧 + 第 24 镜油纸伞 `evenspeed.py` `12.25 px/frame` 匀速光流重采样 |
@@ -141,7 +142,7 @@ cp blender/umbrella_frames/000.png gen/first/umbrella_blender_ref.png
 - **借来的东西**：剪法、`There’s / more to / discover` 三个词和“弧线就是地平线”的做法来自 Anthropic 的 [Claude Opus 5.5 发布片](https://x.com/claudeai/status/2102435511222890900)；第 1 镜山脊提灯小人参考了 [Fable 5.2 发布片](https://x.com/claudeai/status/2119867114450268322)。两支参考片的画面和声音均未使用，本项目与 Anthropic 无关。第 6 镜北宋王希孟《千里江山图》来自 Wikimedia Commons 公版馆藏扫描。
 - **署名**：
   - 原作《China》© 2026 **zahT3**（[github.com/zahT3/china](https://github.com/zahT3/china)，字幕字形 `china-v4/lettering.py` 由 Codex 为 V4 编写）；
-  - Google Flow / `ego-browser` 复刻引擎与 R1 成片（片尾署名 `陈家小厨`）© 2026 **陈家小厨 (@pailchen101112)**。
+  - Google Flow / `ego-browser` 复刻引擎与 R1 成片（片尾署名 `陈家小厨`）© 2026 **陈家小厨 (@pailchen101112)**，指导 **Google Antigravity（Gemini 4 Carbon）** 完成。
 - **许可证**（严格继承上游协议）：
   - **代码（`.py`、`.sh`）**：[MIT](LICENSE)。
   - **提示词、文档与工作流图**：[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。

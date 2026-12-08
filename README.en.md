@@ -2,7 +2,7 @@
 
 [简体中文](README.md) | **English** | [Upstream README (zahT3)](README.upstream.en.md)
 
-> **Attribution**: This repository is a full replication and extension of **[zahT3/china](https://github.com/zahT3/china)** (`V9.15`, created by **zahT3** directing Claude Code, with title lettering `china-v4/lettering.py` by Codex). The match-cut grammar, the words `There’s / more to / discover`, and the shared `50.5%` horizon-arc rule are borrowed from Anthropic's [Claude Opus 5.5 launch film](https://x.com/claudeai/status/2102435511222890900) and [Fable 5.2 launch film](https://x.com/claudeai/status/2119867114450268322) (no footage or audio from either reference film is used; unaffiliated with Anthropic).
+> **Attribution**: This repository is a full replication and extension of **[zahT3/china](https://github.com/zahT3/china)**, **built end-to-end by 陈家小厨 (@pailchen101112) directing Google Antigravity (powered by Gemini 4 Carbon) with `ego-browser` + Google Flow**. Upstream `V9.15` was created by **zahT3** directing Claude Code (with V4 title lettering `china-v4/lettering.py` by Codex). The match-cut grammar, the words `There’s / more to / discover`, and the shared `50.5%` horizon-arc rule are borrowed from Anthropic's [Claude Opus 5.5 launch film](https://x.com/claudeai/status/2102435511222890900) and [Fable 5.2 launch film](https://x.com/claudeai/status/2119867114450268322) (no footage or audio from either reference film is used; unaffiliated with Anthropic).
 
 [![36 shots of China (R1 Google Flow Edition), middle frame of every shot](docs/contact-sheet-r1.jpg)](https://github.com/pailchen101112/china-gflow/releases/latest)
 
@@ -15,10 +15,11 @@
 
 ## What's New in This Edition?
 
-The original project used **Volcano Engine Ark (Seedream 5.0 Pro + Seedance 2.5 / 2.0 mini) + GPT Image + OpenRouter**. This repository replaces the paid API stack with **Google Flow (Nano Banana 2.1 + Gemini Omni 1.2 Flash)** driven silently through one signed-in browser tab via `ego-browser` (plus a [`gflow-cli`](https://github.com/ffroliva/gflow-cli) adapter), and turns every unscripted manual step in `AGENTS.md` into deterministic Python scripts:
+The original project paired Claude Code + Codex with **Volcano Engine Ark (Seedream 5.0 Pro + Seedance 2.5 / 2.0 mini) + GPT Image + OpenRouter**. This edition switches to an **end-to-end Google AI workflow**: **Google Antigravity (Gemini 4 Carbon)** drives **Google Flow (Nano Banana 2.1 + Gemini Omni 1.2 Flash)** silently through one signed-in browser tab via `ego-browser` (plus a [`gflow-cli`](https://github.com/ffroliva/gflow-cli) adapter), and turns every unscripted manual step in `AGENTS.md` into deterministic Python scripts:
 
 | Aspect | Upstream ([zahT3/china](https://github.com/zahT3/china)) | This Edition (`pailchen101112/china-gflow` R1) |
 |---|---|---|
+| **Coding Agent & Model** | Claude Code + Codex | **Google Antigravity (Gemini 4 Carbon)** |
 | **Stills (34 images)** | Seedream 5.0 Pro + GPT Image | **Google Flow · Nano Banana 2.1** (`BELUGA`, daily image quota, **0 video credits**) |
 | **Image-to-Video (14 clips)** | Seedance 2.5 (1080p) + 2.0 mini (720p) (~¥91/pass) | **Google Flow · Gemini Omni 1.2 Flash** 720p (13×4s + 1×5s = **171 Flow credits**) |
 | **Frame Cadence** | Seedance drops every 5th frame from 30fps, requiring `retime.py` / `fillgaps.py` | Omni 1.2 Flash outputs **native even 24/1 fps** (12/14 clips measure `0.95–1.05` phase ratio in `cadence.py`); added `extract_frames.py` + `12.25 px/frame` optical-flow `evenspeed.py` for the turning umbrella |
@@ -53,7 +54,7 @@ See the step-by-step commands in [README.md](README.md) and the agent instructio
 ## Credits & Licences
 
 - **Original Work**: *"China"* © 2026 **zahT3** ([github.com/zahT3/china](https://github.com/zahT3/china)); V4 title lettering by Codex.
-- **Google Flow / `ego-browser` Replication & R1 Cut (`陈家小厨`)**: © 2026 **陈家小厨 (@pailchen101112)**.
+- **Google Flow / `ego-browser` Replication & R1 Cut (`陈家小厨`)**: © 2026 **陈家小厨 (@pailchen101112)**, directing **Google Antigravity (Gemini 4 Carbon)**.
 - **Licences**:
   - **Code (`.py`, `.sh`)**: [MIT](LICENSE).
   - **Prompts, documentation & workflow figures**: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

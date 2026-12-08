@@ -1,4 +1,5 @@
-"""R1: Replication of zahT3's 《China》 V9.15 via Google Flow (Nano Banana 2.1 + Omni 1.2 Flash) driven by ego-browser.
+"""R1: Replication of zahT3's 《China》 V9.15 by 陈家小厨 (@pailchen101112) directing Google Antigravity (Gemini 4 Carbon)
+with ego-browser + Google Flow (Nano Banana 2.1 + Gemini Omni 1.2 Flash).
 Based on zahT3's 《China》 (https://github.com/zahT3/china); pacing and 'There's / more to / discover' borrowed from Anthropic's Claude Opus 5.5 launch film."""
 import copy, cut_v915
 SHOTS = copy.deepcopy(cut_v915.SHOTS)
